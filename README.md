@@ -1,7 +1,15 @@
+<!--
+For visitors with a fixed theme, GitHub turns any source that says "prefers-color-scheme: dark"
+(or light) into always or never, and drops the rest of its query. So the phone source leaves out
+the space, which keeps its width condition, and the first source exists only for that rewrite: it
+gives visitors fixed to light the light drawing.
+-->
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/sheets-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/sheets-phone-light.svg">
+  <source media="(prefers-color-scheme: light) and (max-width: 0px)" srcset="assets/sheets-light.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="assets/sheets-phone-dark.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/sheets-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/sheets-phone-light.svg">
   <img src="assets/sheets-light.svg" alt="21,886 exam sheets read by software Fadi Badarni built, drawn with one dot for each sheet.">
 </picture>
 
@@ -16,8 +24,9 @@ In other people's code: SerpApi fixed [five parsing bugs I reported](https://git
 I'm looking for a full-time engineering role. [CV and projects](https://www.prime-systems.co.il/en/fadi) · [LinkedIn](https://www.linkedin.com/in/fadibadarni) · [Email](mailto:fadybd1@gmail.com)
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/ledger-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/ledger-phone-light.svg">
+  <source media="(prefers-color-scheme: light) and (max-width: 0px)" srcset="assets/ledger-light.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="assets/ledger-phone-dark.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/ledger-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/ledger-phone-light.svg">
   <img src="assets/ledger-light.svg" width="100%" alt="The last twelve months: every hour in which commits landed.">
 </picture>
