@@ -15,9 +15,9 @@ gives visitors fixed to light the light drawing.
 
 I'm Fadi, a software engineer in northern Israel. Those sheets are one part of an exam platform that a private institute runs on. I led the pilot, moved the institute off its old system, trained the staff, and I'm still its only engineer.
 
-It has more than 2,500 student and staff accounts. It has [graded 13,307 essays](https://www.prime-systems.co.il/essay-grader.html), most of them handwritten in Arabic and photographed with a phone. Its AI tutor has answered more than 18,000 student messages. A second platform, for an English exam, runs on the same code: Spring Boot, FastAPI, Next.js and PostgreSQL. All of it is private, so the public repositories here are the small part.
+It has close to 3,000 users. It has [graded more than 13,300 essays](https://www.prime-systems.co.il/essay-grader.html), most of them handwritten in Arabic and photographed with a phone. Its AI tutor has answered more than 18,000 student messages. A second platform, for an English exam, has close to 200 users and runs on the same code: Spring Boot, FastAPI, Next.js and PostgreSQL. All of it is private, so the public repositories here are the small part.
 
-Also live: [Elyael](https://www.elyael.com), a subscription course for a Hebrew exam · [Prime Menus](https://www.prime-menus.com/?lang=en#lp-control), my own product for restaurants · a booking app on the App Store and Google Play
+Also live: [Elyael](https://www.elyael.com), a subscription course for a Hebrew exam with close to 600 users · [Prime Menus](https://www.prime-menus.com/?lang=en#lp-control), my own product for restaurants · a booking app on the App Store and Google Play
 
 In other people's code: SerpApi fixed [five parsing bugs I reported](https://github.com/serpapi/public-roadmap/issues?q=author%3AFadiBadarni), and fixes of mine are merged in [their Ruby client](https://github.com/serpapi/serpapi-ruby/pull/54), [Dreamshift](https://github.com/dreamshiftdev/dreamshift/pull/3407) and [a Home Assistant component for Israel's electric company](https://github.com/GuyKh/iec-custom-component/pull/592).
 
