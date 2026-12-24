@@ -1,21 +1,23 @@
-# Fadi Badarni
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/sheets-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/sheets-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sheets-dark.svg">
+  <img src="assets/sheets-light.svg" alt="21,886 exam sheets read by software Fadi Badarni built, drawn with one dot for each sheet.">
+</picture>
 
-I build software for teachers, students and small businesses. I’ve worked directly with clients since 2023, from the first pilot through rollout and support. I’m based in northern Israel and available for full-time engineering work.
+I'm Fadi, a software engineer in northern Israel. Those sheets are one part of an exam platform that a private institute runs on. I led the pilot, moved them off their old system, trained the staff, and I'm still its only engineer.
 
-### Two products you can try
+It has more than 2,500 student and staff accounts. It has [graded 13,307 essays](https://www.prime-systems.co.il/essay-grader.html), most of them handwritten in Arabic and photographed with a phone. Its AI tutor has answered more than 18,000 student messages. A second platform, for an English exam, runs on the same code: Spring Boot, FastAPI, Next.js and PostgreSQL. All of it is private, so the public repositories here are the small part.
 
-- [Open a marked essay](https://www.prime-systems.co.il/essay-grader.html#essay-2-quote-4-0). I wrote the Arabic sample. In the fourth passage I try to make a broad claim from one relative’s experience. Select the comment to see how the grader challenges it.
-- [Change a price in Prime Menus](https://www.prime-menus.com/?lang=en#lp-control). Mark a dish sold out and watch the guest view change. I built this Next.js product and sold it directly to restaurant owners. It supports Arabic, Hebrew and English.
+Also live: [Elyael](https://www.elyael.com), a subscription course for a Hebrew exam · [Prime Menus](https://www.prime-menus.com/?lang=en#lp-control), my own product for restaurants · a booking app on the App Store and Google Play · [Sijil](https://sijil-memorial.vercel.app), a public record of homicides in Israel
 
-### Code and tests
+In other people's code: SerpApi fixed [five parsing bugs I reported](https://github.com/serpapi/public-roadmap/issues?q=author%3AFadiBadarni), and fixes of mine are merged in [their Ruby client](https://github.com/serpapi/serpapi-ruby/pull/54), [Dreamshift](https://github.com/dreamshiftdev/dreamshift/pull/3407) and [a Home Assistant component for Israel's electric company](https://github.com/GuyKh/iec-custom-component/pull/592).
 
-- [Booking API and invoice review](https://github.com/FadiBadarni/engineering-examples). Run two requests for the same slot or compare an invoice with an order that has the same total but different quantities. Both examples use fictional data.
-- [Taskdesk](https://github.com/taskdeskdev/taskdesk/pull/3407). I fixed a language picker that highlighted disabled entries and added keyboard tests.
-- [SerpApi](https://github.com/FadiBadarni/serpapi-rtl-check). I wrote a Python checker for Arabic and Hebrew results and reported parsing errors. The team also merged my [Ruby client fix](https://github.com/serpapi/serpapi-ruby/pull/54).
-- [iris-cc](https://github.com/FadiBadarni/iris). A TypeScript command-line tool and MCP server that check interface code against a project’s design tokens.
+I'm looking for a full-time engineering role. [CV and projects](https://www.prime-systems.co.il/en/fadi) · [LinkedIn](https://www.linkedin.com/in/fadibadarni) · [Email](mailto:fadybd1@gmail.com)
 
-### More work
-
-[MoviGo](https://apps.apple.com/il/app/movigo/id6770183537) · [Prime Systems](https://www.prime-systems.co.il) · [Sled, Set, Go!](https://fadibadarni.github.io/sledsetgo/) · [Fawanees](https://fadibadarni.github.io/fawanees/)
-
-[LinkedIn](https://www.linkedin.com/in/fadibadarni) · [Email](mailto:fadybd1@gmail.com)
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/ledger-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/ledger-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ledger-dark.svg">
+  <img src="assets/ledger-light.svg" width="100%" alt="The last twelve months: every hour in which commits landed.">
+</picture>
