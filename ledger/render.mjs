@@ -1,10 +1,10 @@
-// Draws the profile header: name and the week's line on top, and below them a dial of the
-// last twelve months, annotated with the year's moments. Each mark on the dial is one clock
-// hour in which commits landed. Around the dial runs the year, ending today; outward runs
-// the hour of the day. On load a hand sweeps the year, the marks and notes appear behind
-// it, and the centre counts the hours it has passed.
+// Draws a dial of the last twelve months, annotated with the year's moments. Each mark on
+// the dial is one clock hour in which commits landed. Around the dial runs the year, ending
+// today; outward runs the hour of the day. On load a hand sweeps the year, the marks and
+// notes appear behind it, and the centre counts the hours it has passed.
 
 const W = 1000;
+const PHONE_W = 640;
 const CX = 500;
 const R0 = 86; // 06:00
 const R1 = 250; // 06:00 the next morning
@@ -39,7 +39,7 @@ const fmt = (n) => n.toLocaleString("en-US");
 const f1 = (n) => n.toFixed(1);
 const f3 = (n) => n.toFixed(3);
 
-export function renderLedger({ theme, fonts, groups, cells, groupHours, notes, days, weekText, stats }) {
+export function renderLedger({ theme, fonts, groups, cells, groupHours, notes, days, stats, phone = false }) {
   const c = THEMES[theme];
   const N = days.length;
   const out = [];
@@ -75,23 +75,7 @@ export function renderLedger({ theme, fonts, groups, cells, groupHours, notes, d
   const appear = (t) =>
     `<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;${f3(t)};${f3(Math.min(1, t + 0.04))};1" dur="${DUR}s" fill="freeze"/>`;
 
-  // ---- Header -------------------------------------------------------------------
-  let y = 58;
-  text("d", 0, y, "Fadi Badarni", { size: 54, tracking: -0.01 });
-  y += 36;
-  text("t", 0, y, "I build websites and apps for businesses. Sole engineer at Prime Systems since 2023.", { size: 19 });
-  if (weekText) {
-    y += 50;
-    out.push(`<path d="M0 ${f1(y - 4)}h9" stroke="${c.ink}" stroke-width="2"/>`);
-    text("m", 16, y, "THIS WEEK", { size: 10.5, fill: c.muted, tracking: 0.12 });
-    y += 2;
-    // Keep "Client A" on one line.
-    for (const line of wrap("italic", 23, weekText.replace(/Client ([A-Z])\b/g, "Client $1"), W)) {
-      y += 32;
-      text("i", 0, y, line, { size: 23 });
-    }
-  }
-  const CY = y + 76 + R1;
+  const CY = R1 + 52;
 
   // ---- Dial geometry --------------------------------------------------------------
   const angle = (day) => GAP / 2 + (day / N) * (360 - GAP);
@@ -155,7 +139,7 @@ export function renderLedger({ theme, fonts, groups, cells, groupHours, notes, d
   // ---- Annotations ------------------------------------------------------------------
   const KICKER_SIZE = 10;
   const NOTE_SIZE = 16.5;
-  const placed = notes.map((n) => {
+  const placed = (phone ? [] : notes).map((n) => {
     const a = angle(n.day + 0.5);
     const right = Math.sin((a * Math.PI) / 180) >= 0;
     const lines = wrap("text", NOTE_SIZE, n.headline, NOTE_W - 4);
@@ -233,8 +217,28 @@ export function renderLedger({ theme, fonts, groups, cells, groupHours, notes, d
   }
   text("m", CX, CY + 28, "hours with commits", { size: 9.5, fill: c.muted, anchor: "middle" });
 
+  // ---- Assemble -------------------------------------------------------------------------
+  const face = (name) =>
+    `@font-face{font-family:L-${name};src:url(data:font/woff2;base64,${fonts[name].woff2}) format("woff2")}`;
+  const style =
+    face("display") +
+    (phone ? "" : face("text")) +
+    face("label") +
+    `.d{font-family:L-display,system-ui,sans-serif}.t{font-family:L-text,system-ui,sans-serif}` +
+    `.m{font-family:L-label,system-ui,sans-serif}`;
+  const summary =
+    `A dial of the last twelve months: ` +
+    `${fmt(stats.hours)} clock hours in which commits landed, across ${stats.repos} repositories. ` +
+    notes.map((n) => `${n.kicker}: ${n.headline}`).join(". ");
+  const assemble = (x, width, height) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${esc(summary)}">` +
+    `<style>${style}</style>${out.join("")}</svg>\n`;
+
+  // On a phone the notes, the legend and the small print would be too small to read.
+  if (phone) return assemble(CX - PHONE_W / 2, PHONE_W, CY + R1 + 52);
+
   // ---- Legend and note -------------------------------------------------------------------
-  y = CY + R1 + 76;
+  let y = CY + R1 + 76;
   let x = 0;
   for (const g of groups) {
     if (!groupHours[g.id]) continue;
@@ -260,23 +264,5 @@ export function renderLedger({ theme, fonts, groups, cells, groupHours, notes, d
     y += 16;
   }
 
-  // ---- Assemble -------------------------------------------------------------------------
-  const H = Math.ceil(y + 4);
-  const face = (name, file, style = "normal") =>
-    `@font-face{font-family:L-${name};font-style:${style};src:url(data:font/woff2;base64,${fonts[file].woff2}) format("woff2")}`;
-  const style =
-    face("display", "display") +
-    face("text", "text") +
-    face("italic", "italic", "italic") +
-    face("label", "label") +
-    `.d{font-family:L-display,system-ui,sans-serif}.t{font-family:L-text,system-ui,sans-serif}` +
-    `.i{font-family:L-italic,system-ui,sans-serif;font-style:italic}.m{font-family:L-label,system-ui,sans-serif}`;
-  const summary =
-    `Fadi Badarni. I build websites and apps for businesses. A dial of the last twelve months: ` +
-    `${fmt(stats.hours)} clock hours in which commits landed, across ${stats.repos} repositories. ` +
-    notes.map((n) => `${n.kicker}: ${n.headline}`).join(". ");
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(summary)}">` +
-    `<style>${style}</style>${out.join("")}</svg>\n`
-  );
+  return assemble(0, W, Math.ceil(y + 4));
 }
