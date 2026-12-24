@@ -7,15 +7,11 @@ export const fmtDay = (iso) => {
   return `${+d} ${MONTHS[+m - 1]}`;
 };
 
-export function buildStory({ rows, cells, days, maxProjects = 4 }) {
+export function buildStory({ rows, cells, days, maxProjects = 2 }) {
   const N = days.length;
   const perDay = new Array(N).fill(0);
   for (const c of cells) perDay[c.day] += 1;
   const notes = [];
-
-  const max = Math.max(...perDay);
-  const busiest = perDay.indexOf(max);
-  notes.push({ day: busiest, kicker: `Longest day · ${fmtDay(days[busiest])}`, headline: `${max} hours with commits` });
 
   // Longest run of consecutive days with commits.
   let best = { len: 0 };
@@ -38,11 +34,10 @@ export function buildStory({ rows, cells, days, maxProjects = 4 }) {
   }
 
   // First commits of my own projects whose repositories were created inside the
-  // window, so "first" is literally true. Client work is left out.
+  // window, so "first" is literally true. Client work and unlabelled repositories are left out.
   rows
-    .filter(
-      (r) => r.group !== "clients" && !r.retired && r.created && r.created.slice(0, 10) > days[0] && r.firstDay >= 0,
-    )
+    .filter((r) => r.group !== "clients" && r.group !== "other" && !r.retired)
+    .filter((r) => r.created && r.created.slice(0, 10) > days[0] && r.firstDay >= 0)
     .sort((a, b) => b.total - a.total)
     .slice(0, maxProjects)
     .forEach((r) =>
